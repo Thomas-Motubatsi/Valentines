@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Nqobile ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+<style>
+
+/* ========= GLOBAL ========= */
+body{
+  margin:0;
+  background: radial-gradient(circle at center, #2b0008 0%, #120003 70%, #000000 100%);
+  color:#ffccd5;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+}
+
+.scene{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+/* ========= TITLE ========= */
+.title{
+  position:absolute;
+  top:12%;
+  white-space:nowrap;
+  font-size:clamp(28px,4.5vw,64px);
+  letter-spacing:4px;
+  color:#ff4d6d;
+  text-shadow:0 0 10px rgba(255,77,109,.6),
+              0 0 25px rgba(255,77,109,.4);
+}
+
+.title span{
+  display:inline-block;
+  transform:translateY(120px);
+  opacity:0;
+}
+
+/* ========= HEART ========= */
+.heart-area{
+  position:relative;
+  width:420px;
+  height:420px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#heart{
+  position:absolute;
+  width:420px;
+  height:420px;
+  pointer-events:none;
+  filter:drop-shadow(0 0 12px rgba(255,60,90,.7))
+         drop-shadow(0 0 25px rgba(255,60,90,.4));
+}
+
+/* ========= BUTTON ========= */
+#enter{
+  position:absolute;
+  bottom:110px;
+  left:50%;
+  transform:translateX(-50%) scale(.7);
+  padding:14px 32px;
+  font-size:17px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff4d6d,#c9184a);
+  color:white;
+  opacity:0;
+  box-shadow:0 10px 25px rgba(255,50,90,.35),
+             inset 0 0 10px rgba(255,255,255,.15);
+  transition:all .35s ease;
+}
+
+#enter:hover{
+  transform:translateX(-50%) scale(1.08);
+  box-shadow:0 15px 35px rgba(255,50,90,.6),
+             0 0 20px rgba(255,70,100,.7);
+}
+
+#enter:active{
+  transform:translateX(-50%) scale(.96);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<h1 class="title">
+<span>H</span><span>a</span><span>p</span><span>p</span><span>y</span>
+<span>&nbsp;</span>
+<span>V</span><span>a</span><span>l</span><span>e</span><span>n</span><span>t</span><span>i</span><span>n</span><span>e</span><span>s</span>
+<span>&nbsp;</span>
+<span>N</span><span>q</span><span>o</span><span>b</span><span>i</span><span>l</span><span>e</span>
+</h1>
+
+<div class="heart-area">
+  <canvas id="heart"></canvas>
+  <button id="enter">Welcome to my proposal</button>
+</div>
+
+</div>
+
+<script>
+
+/* ================= HEART DRAW ================= */
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+canvas.width = 420;
+canvas.height = 420;
+
+let t = 0;
+
+function drawHeartAnimation() {
+  ctx.clearRect(0, 0, 420, 420);
+  ctx.beginPath();
+  for (let i = 0; i < t; i += 0.02) {
+    let x = 16 * Math.pow(Math.sin(i), 3);
+    let y = 13 * Math.cos(i) - 5 * Math.cos(2 * i) - 2 * Math.cos(3 * i) - Math.cos(4 * i);
+    x = x * 10 + 210;
+    y = -y * 10 + 210;
+    ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = "#ff4d6d";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  t += 0.05;
+  if (t < Math.PI * 2) {
+    requestAnimationFrame(drawHeartAnimation);
+  } else {
+    startHeartbeat();
+  }
+}
+
+function startHeartbeat() {
+  const heartEl = document.getElementById("heart");
+  gsap.to(heartEl, {
+    scale: 1.08,
+    duration: 0.35,
+    ease: "power2.inOut",
+    yoyo: true,
+    repeat: -1,
+    repeatDelay: 0.5
+  });
+}
+
+/* ================= TIMELINE ================= */
+const tl = gsap.timeline();
+
+tl.to(".title span", {
+  y: 0,
+  opacity: 1,
+  duration: 1,
+  stagger: 0.05,
+  ease: "back.out(1.7)"
+})
+.to({}, { duration: 0.5 })
+.to(".title span", {
+  y: -120,
+  opacity: 0,
+  duration: 0.8,
+  stagger: 0.03,
+  ease: "power2.in"
+})
+.call(drawHeartAnimation)
+.to({}, { duration: 2 })
+.to("#enter", {
+  opacity: 1,
+  scale: 1,
+  duration: 1,
+  ease: "elastic.out(1,0.5)"
+});
+
+/* ================= NAVIGATION ================= */
+document.getElementById("enter").onclick = () => {
+  window.location.href = "proposal.html";
+};
+
+</script>
+
+</body>
+</html>
